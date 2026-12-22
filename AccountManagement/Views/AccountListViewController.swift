@@ -89,16 +89,27 @@ final class AccountListViewController : UIViewController{
         }
            
     }
-    extension AccountListViewController : UITableViewDelegate {
-        func tableView(
-            _ tableView : UITableView,
-            didSelectRowAt indexPath : IndexPath
-            
+extension AccountListViewController: UITableViewDelegate {
+
+    func tableView(
+        _ tableView: UITableView,
+        didSelectRowAt indexPath: IndexPath
+    ) {
+        tableView.deselectRow(at: indexPath, animated: true)
+
+        let account = viewModel.fetchAccounts()[indexPath.row]
+
+        let detailVC = AccountDetailViewController(
+            account: account,
+            viewModel: viewModel
         )
-        {
-            tableView.deselectRow(at: indexPath, animated: true)
-        }
+
+        navigationController?.pushViewController(
+            detailVC,
+            animated: true
+        )
     }
+}
     
     
 
